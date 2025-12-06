@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rixu Prank Official</title>
+  <style>
+    /* ---------- Global Styles ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ---------- Header / Navbar ---------- */
+    header {
+      background-color: #ff0000; 
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      height: 40px;
+      width: 40px;
+      object-fit: contain;
+    }
+    .logo h1 {
+      font-size: 1.8em;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+    }
+    nav a {
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ffeaea;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      background: #fff;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+    .hero .btn {
+      background-color: #ff0000;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+    .hero .btn:hover {
+      background-color: #cc0000;
+    }
+
+    /* ---------- Latest Videos ---------- */
+    .videos {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .videos h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.8em;
+      color: #ff0000;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .video-item iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9; 
+      border: none;
+    }
+    .video-item h3 {
+      margin-top: 10px;
+      font-size: 1.1em;
+      text-align: center;
+    }
+
+    /* ---------- About Section ---------- */
+    .about {
+      background: #fff;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .about h2 {
+      font-size: 1.8em;
+      color: #ff0000;
+      margin-bottom: 20px;
+    }
+    .about p {
+      max-width: 800px;
+      margin: auto;
+      font-size: 1.1em;
+    }
+
+    /* ---------- Contact Section ---------- */
+    .contact {
+      padding: 50px 20px;
+      background: #eee;
+      text-align: center;
+    }
+    .contact h2 {
+      font-size: 1.8em;
+      color: #ff0000;
+      margin-bottom: 20px;
+    }
+    .contact form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .contact input, .contact textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1em;
+      width: 100%;
+    }
+    .contact button {
+      background-color: #ff0000;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .contact button:hover {
+      background-color: #cc0000;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 30px;
+    }
+    footer a {
+      color: white;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      color: #ff0000;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media(max-width: 768px){
+      header h1 {
+        font-size: 1.5em;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #ff0000;
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 20px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+    @media(max-width: 480px){
+      .hero h2 {
+        font-size: 1.3em;
+      }
+      .hero p {
+        font-size: 1em;
+      }
+      .hero .btn {
+        width: 80%;
+        padding: 12px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNLyrXO9y2v8vcR2tvCTiD5w1XT2QrhSfhvMQ7gmuekA&s" alt="Logo">
+      <h1>Rixu Prank</h1>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#videos">Videos</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h2>Welcome to My Youtube Channel!</h2>
+    <p>Explore latest videos, tutorials, and fun content. Don’t forget to subscribe!</p>
+    <a href="https://youtube.com/@rixuprankofficial?si=FaEl8QmCxKn0bIEV" target="_blank" class="btn">Subscribe on YouTube</a>
+  </section>
+
+  <!-- Latest Videos -->
+  <section class="videos" id="videos">
+    <h2>Latest Videos</h2>
+    <div class="video-grid">
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/JktXEc2aqN0?si=FAL1vtJ55XGBRT0S" allowfullscreen></iframe>
+        <h3>Secret Golden Envelope</h3>
+      </div>
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/WO9A2_NZVGQ?si=Lld22J0y_OkbARa7" allowfullscreen></iframe>
+        <h3>Hardest Punishment Challenge Ever</h3>
+      </div>
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/LHKK0cpnuqQ?si=PUQo1Iw4DBjo5xU0" allowfullscreen></iframe>
+        <h3>Extreme A To Z Shopping Challenge</h3>
+      </div>
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/keybPkJ5ODI?si=yJV6AdviAqhxaTNq" allowfullscreen></iframe>
+        <h3>Truth & Dare in Public</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>Welcome to Rixu Channel! Here, we bring you insane challenges, epic giveaways, jaw-dropping stunts, and crazy fun that you won’t find anywhere else.
+
+What you can expect:
+• Massive challenges & competitions
+• Big surprises & giveaways
+• Mind-blowing stunts & entertainment
+• Fun & exciting content for everyone
+
+Why subscribe?
+If you love epic challenges, thrilling adventures, and huge surprises, you’re in the right place! Hit that subscribe button and turn on the bell so you never miss our crazy videos.
+
+Join the fun, be part of the adventure, and let’s make every video unforgettable!</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" name="name" placeholder="Your Name..." required>
+      <input type="email" name="email" placeholder="Your Email..." required>
+      <textarea name="message" placeholder="Feel Free To Contact Us..." rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Follow me on:</p>
+    <a href="https://youtube.com/@rixuprankofficial?si=OHn9irdpni7q0QyY" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/itsrixuofficial?igsh=bW9vdDV3d2NjbDI1" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@rixu36t_official?_r=1&_t=ZS-91zHaIY9Vpa" target="_blank">TikTok</a>
+    <p>&copy; 2025 My YouTube Channel</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
